@@ -40,6 +40,9 @@ run: build
 	open $(APP_BUNDLE)
 
 install: build
+	osascript -e 'tell application "$(APP_NAME)" to quit' 2>/dev/null || true
+	@sleep 1
+	rm -rf $(INSTALL_DIR)/$(APP_NAME).app
 	cp -R $(APP_BUNDLE) $(INSTALL_DIR)/$(APP_NAME).app
 	$(LSREGISTER) -f $(INSTALL_DIR)/$(APP_NAME).app
 	@echo "Installed to $(INSTALL_DIR)/$(APP_NAME).app"
